@@ -1,0 +1,60 @@
+{
+  "name": "@unimolecule/hono-multiple-runtime-template",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "author": "i7eo",
+  "license": "MIT",
+  "keywords": [
+    "hono",
+    "template",
+    "multiple runtime template",
+    "hono template"
+  ],
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "cf:type": "wrangler types ./typings/cloudflare-worker-configuration.d.ts",
+    "bundle": "tsdown --config ./build.config.ts",
+    "build": "node --env-file=../../.env.production --run bundle",
+    "test": "node --env-file=../../.env.development ./node_modules/vitest/vitest.mjs run",
+    "test:coverage": "node --env-file=../../.env.development ./node_modules/vitest/vitest.mjs run --coverage",
+    "test:coverage:view": "open coverage/index.html",
+    "format": "prettier \"./**/*.{js,ts,jsx,tsx,md,json,jsonc}\" --write",
+    "lint": "TIMING=1 eslint \"./**/*.{js,jsx,ts,tsx,md,json,jsonc}\" --fix",
+    "clean": "run-p \"clean:**\"",
+    "clean:cache": "rimraf dist",
+    "clean:deps": "rimraf node_modules"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.0.8",
+    "@hono/zod-openapi": "^1.4.0",
+    "@hono/zod-validator": "^0.8.0",
+    "@logtape/file": "^2.2.3",
+    "@logtape/logtape": "^2.2.3",
+    "@scalar/hono-api-reference": "^0.11.8",
+    "@unimolecule/canon": "catalog:",
+    "@unimolecule/oh-my-fetch": "catalog:",
+    "@unimolecule/utils": "catalog:",
+    "drizzle-orm": "catalog:drizzle",
+    "formidable": "^4.0.0-rc.6",
+    "hono": "catalog:hono",
+    "pg": "catalog:pg",
+    "pg-boss": "catalog:queue",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "catalog:cloudflare",
+    "@types/node": "catalog:",
+    "@types/pg": "catalog:pg",
+    "@unconfig/ts-config": "catalog:dx",
+    "@vitest/coverage-v8": "catalog:test",
+    "drizzle-kit": "catalog:drizzle",
+    "tsdown": "catalog:dx",
+    "tsx": "catalog:dx",
+    "typescript": "catalog:",
+    "vitest": "catalog:test",
+    "wrangler": "catalog:cloudflare"
+  }
+}
